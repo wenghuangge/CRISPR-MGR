@@ -269,6 +269,7 @@ def main():
         )
         metrics, per_guide = evaluate(pooled, args.task in ("unseen", "transfer", "coordinates"))
         report = {
+            "model_name": benchmark.MODEL_NAME if net is None else "CRISPR-Net",
             "task": args.task,
             "dataset": args.dataset,
             "variant": args.variant,

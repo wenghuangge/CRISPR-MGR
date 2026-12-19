@@ -16,7 +16,7 @@ TABLES = {
     "S1": "CIRCLE-seq — 23 nt gap-free subset",
 }
 SOURCES = {
-    "project_model": "LightGBM benchmark",
+    "project_model": "This study",
     "official_checkpoint": "Official checkpoint, re-evaluated",
     "same_split_retrained": "Retrained on the same split",
     "paper_table3": "Published Table 3",
@@ -35,6 +35,11 @@ COLORS = {
     "LightGBM": "#007C83", "CRISPR-IP": "#5968A6", "CRISPR-Net": "#CA7048",
     "R-CRISPR": "#855C96", "CNN_std": "#557E52", "CnnCrispr": "#8C7046",
 }
+
+
+def display_name(model):
+    """Keep the original model keys when reading archived data."""
+    return "CRISPR-MGR" if model == "LightGBM" else model
 
 
 def read_csv(name):
@@ -131,13 +136,13 @@ def ranking_table():
         scores = [float(row[model]) for model in MODELS]
         values = [f"**{v:.4f}**" if v == max(scores) else f"{v:.4f}" for v in scores]
         rows.append([TASKS[row["task"]], row["positive_guides"], *values])
-    return markdown_table(["Test task", "Guides with positives", *MODELS], rows)
+    return markdown_table(["Test task", "Guides with positives", *map(display_name, MODELS)], rows)
 
 
 def threshold_table():
     rows = []
     for r in read_csv("circle_thresholds.csv"):
-        rows.append([r["model"], f"{float(r['threshold']):.6f}",
+        rows.append([display_name(r["model"]), f"{float(r['threshold']):.6f}",
                      *[f"{float(r[k]):.4f}" for k in ("precision", "recall", "f1")],
                      f"{int(r['tp']):,}", f"{int(r['fp']):,}"])
     return markdown_table(["Model", "Threshold", "Precision", "Recall", "F1", "TP", "FP"], rows)
@@ -155,7 +160,7 @@ def inference_table():
         dataset = {"circle": "CIRCLE-seq", "deep": "DeepCRISPR"}[ds]
         values = [f"{times[key]:.3f}" if key in times else "—"
                   for key in (("cpu", "1"), ("cpu", "4"), ("cuda", "1"))]
-        rows.append([f"{dataset}, {n:,}", model, *values])
+        rows.append([f"{dataset}, {n:,}", display_name(model), *values])
     return markdown_table(["Dataset and record count", "Model", "CPU ×1", "CPU ×4", "GPU"], rows)
 
 
@@ -165,7 +170,7 @@ def training_table():
     for r in data:
         device = "CPU ×" + r["tree_threads"] if r["device"] == "cpu" else "GPU"
         gpu = r["gpu_allocator_peak_mib"]
-        rows.append([r["model"], device, r["rounds"], f"{float(r['encoding_s']):.2f}",
+        rows.append([display_name(r["model"]), device, r["rounds"], f"{float(r['encoding_s']):.2f}",
                      f"{float(r['fit_s']):.2f}", f"{float(r['process_peak_rss_mib']):,.1f}",
                      f"{float(gpu):,.1f}" if gpu else "—"])
     return markdown_table(["Model", "Device", "Trees or epochs", "Encoding (s)", "Fitting (s)",
@@ -210,7 +215,7 @@ def paired_tables(ablations):
     return "\n\n".join([
         "A. Full representation minus comparison configuration",
         markdown_table(["Comparison configuration", "Difference in macro AP [95% CI]"], rows_a),
-        "B. LightGBM minus CRISPR-IP",
+        "B. CRISPR-MGR minus CRISPR-IP",
         markdown_table(["Test task", "Guides with positives", "Difference in macro AP [95% CI]"], rows_b),
         "C. Sequence-only ablations across three training seeds",
         markdown_table(["Test task", "Representations (left minus right)", "Difference in macro AP [95% CI]",
@@ -219,7 +224,7 @@ def paired_tables(ablations):
 
 
 def write_tables(output, main_rows, ablations):
-    sections = ["# Archived benchmark results"]
+    sections = ["# CRISPR-MGR benchmark results"]
     for table, title in TABLES.items():
         rows = [row for row in main_rows if row["table"] == table]
         comparable = [row for row in rows if row["source"] != "paper_table3"]
@@ -232,7 +237,7 @@ def write_tables(output, main_rows, ablations):
                 val = float(row[key])
                 text = f"{val:.3f}" if literature else f"{val:.4f}"
                 values.append(f"**{text}**" if not literature and val == best[key] else text)
-            cells.append([row["model"], SOURCES[row["source"]], *values])
+            cells.append([display_name(row["model"]), SOURCES[row["source"]], *values])
         sections.extend([f"## Table {table}. {title}", markdown_table(
             ["Model", "Source", "AUPRC", "AUROC", "F1", "Precision", "Recall", "Accuracy"], cells
         )])
@@ -248,7 +253,7 @@ def write_tables(output, main_rows, ablations):
     sections.extend([
         "## Table 8. Regional/global ablation (three training seeds, mean ± sample SD)", granularity_table(),
         "## Table 9. Macro AP on shared test populations",
-        "Random splits used the full LightGBM feature set and scored each test record. "
+        "Random splits used the full CRISPR-MGR feature set and scored each test record. "
         "The two held-out-guide tests and the cross-assay test used sequence-only inputs "
         "and scored each distinct sequence pair once.", ranking_table(),
         "## Table 10. CIRCLE-seq thresholds (shared fitting and development data)", threshold_table(),
@@ -256,8 +261,8 @@ def write_tables(output, main_rows, ablations):
         "## Table 12. SITE-seq training (one fold, 162,441 records)", training_table(),
         "## Table S4. Unseen-guide and cross-assay validation",
         "Averages give equal weight to each guide with at least one positive candidate "
-        "(9 guides for SITE-seq, 10 for CIRCLE-seq and 44 for GUIDE-seq). For LightGBM, "
-        "global features include pair composition and sequence-wide counts. LightGBM results "
+        "(9 guides for SITE-seq, 10 for CIRCLE-seq and 44 for GUIDE-seq). For CRISPR-MGR, "
+        "global features include pair composition and sequence-wide counts. CRISPR-MGR results "
         "are means ± sample standard deviations across three training seeds. Each sequence "
         "network was trained with one seed.", validation_tables(),
         "## Table S5. Candidate range, CRISOT coordinates and repeated inputs", control_table(),
@@ -285,7 +290,7 @@ def plot_pr(plt, output, rows):
                        for (r0, p0), (r1, p1) in zip(points, points[1:]))
             if abs(area - float(row["auprc"])) > 1e-10:
                 raise ValueError(f"Archived PR area does not match {dataset}/{model}")
-            ax.plot(recall, precision, color=COLORS[model], label=f"{model}  {area:.3f}",
+            ax.plot(recall, precision, color=COLORS[model], label=f"{display_name(model)}  {area:.3f}",
                     linewidth=2.2 if model == "LightGBM" else 1.3)
         n, positives = int(panel[0]["test_rows"]), int(panel[0]["test_positives"])
         ax.axhline(positives / n, color="#8C9399", linestyle=":", linewidth=1)

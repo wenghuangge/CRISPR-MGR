@@ -1,4 +1,4 @@
-# Deep learning baselines
+# Deep learning baselines for CRISPR-MGR
 
 Run the commands below from the repository root. The main comparisons use a label-stratified, record-level split with 80% of records for training and 20% for testing (split seed 12345). Each training script reconstructs the split from the original row order and verifies the test row indices and their labels against the archived SHA-256 digests. Early stopping uses training loss.
 

@@ -1,6 +1,6 @@
 # Data sources and checksums
 
-From the repository root, run `python data/prepare.py --download` to fetch the four files required by the main LightGBM model. The script checks each file's size and SHA-256 digest before moving it to its final path. The [input manifest](manifest.json) lists the pinned download URL, expected size and checksum for every file.
+From the repository root, run `python data/prepare.py --download` to fetch the four files required by CRISPR-MGR. The script checks each file's size and SHA-256 digest before moving it to its final path. The [input manifest](manifest.json) lists the pinned download URL, expected size and checksum for every file.
 
 | Path under `data/` | Source and use |
 | --- | --- |

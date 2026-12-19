@@ -1,4 +1,4 @@
-# Ablations and generalization experiments
+# CRISPR-MGR ablations and generalization experiments
 
 These experiments share the [main model's feature construction and parameter settings](../model/run_benchmark.py). Run the commands from the repository root after preparing the inputs and installing the dependencies described in the [main README](../README.md). LightGBM and its numerical libraries default to one CPU thread.
 
@@ -10,7 +10,7 @@ Each invocation of `experiments/run.py` evaluates one dataset and one feature se
 | --- | --- | --- | --- |
 | `ablation` | `deepcrispr` | Table 7. Fixed random test set, averaged over three training seeds | `full`, `no_summary`, `no_epi`, `no_crisot`, `no_guide_id` and three `epi_*` encodings |
 | `ablation` | `site`, `circle` | Table 8. Four random-split feature sets, each retaining the 36 pair-composition counts | `no_summary`, `global_only`, `regional_only`, `full` |
-| `unseen` | `site`, `circle` | Table S4. Five folds grouped by guide, with a fixed tree count for LightGBM | `position`, `global`, `regional`, `CRISPR-Net` |
+| `unseen` | `site`, `circle` | Table S4. Five folds grouped by guide, with a fixed tree count for CRISPR-MGR | `position`, `global`, `regional`, `CRISPR-Net` |
 | `transfer` | `site` | Table S4. Train on SITE-seq and test on GUIDE-seq | Same as `unseen` |
 | `overlap` | `circle` | Table S5. Three training sets evaluated on the same CIRCLE-seq test records | `original`, `purge_exact`, `matched_removal` |
 | `support` | `site` | Table S5. Restrict both training and test records to Hamming distance ≤6 across the first 20 alignment columns | `with_sums`, `without_sums` |
@@ -26,7 +26,7 @@ python experiments/run.py ablation --dataset site --variant no_summary --run
 python experiments/compare.py ablation --dataset site --left global_only --right no_summary
 ```
 
-For the DeepCRISPR ablation and the CIRCLE-seq overlap experiment, run each variant with `--seed 12345`, `--seed 23456` and `--seed 34567` before running the comparison script. For other LightGBM tasks the runner accepts seed 12345. To reproduce Tables 8 and S4, render the [archived three-seed summaries](../results/README.md).
+For the DeepCRISPR ablation and the CIRCLE-seq overlap experiment, run each variant with `--seed 12345`, `--seed 23456` and `--seed 34567` before running the comparison script. For other CRISPR-MGR tasks the runner accepts seed 12345. To reproduce Tables 8 and S4, render the [archived three-seed summaries](../results/README.md).
 
 Random-split AUPRC uses trapezoidal integration over the precision–recall curve for the original test records. For paired comparisons across three training seeds, the script first averages each guide's AP across seeds, then resamples guides with the same draws for both variants.
 
@@ -43,7 +43,7 @@ The transfer task trains on SITE-seq. The external GUIDE-seq input defaults to `
 
 The `unseen` and `transfer` tasks omit CRISOT scores, their derived summaries and guide identifiers. Starting from position-level features, `global` adds pair-composition counts and sequence-wide sums. The `regional` variant also adds regional sums. The evaluator averages the predictions for alternative alignments of the same guide–candidate pair. It then computes macro AP and macro Recall@K over guides with at least one positive candidate. After filtering, the transfer experiment contains 187,330 training pairs and 1,163,904 test pairs. Of the 57 test guides, 44 contribute to the macro metrics.
 
-The [fold assignments](guide_folds.json) specify the test and inner development guides for folds 0–4, covering nine SITE-seq guides and ten CIRCLE-seq guides. Each guide is identified by the SHA-256 digest of its sequence after removal of alignment gaps and the PAM. LightGBM and CRISPR-Net use the same assignments in their respective environments. Only the `support` and `coordinates` tasks use the inner development guides to select the tree count.
+The [fold assignments](guide_folds.json) specify the test and inner development guides for folds 0–4, covering nine SITE-seq guides and ten CIRCLE-seq guides. Each guide is identified by the SHA-256 digest of its sequence after removal of alignment gaps and the PAM. CRISPR-MGR and CRISPR-Net use the same assignments in their respective environments. Only the `support` and `coordinates` tasks use the inner development guides to select the tree count.
 
 Regenerating the splits with the same seed and scikit-learn 1.8.0 produced a different set of test guides at every original fold number on both datasets. Loading the archived assignments reproduced the original training and test indices for all ten folds under both scikit-learn 1.6.1 and 1.8.0. The inner fitting and development indices for `support` and `coordinates` were also checked against the archive.
 

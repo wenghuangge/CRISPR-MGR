@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the LightGBM results on the three fixed, stratified random splits.
+"""Reproduce the CRISPR-MGR results on the three fixed, stratified random splits.
 
 The final configurations are:
 
@@ -42,6 +42,8 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import train_test_split
 
+
+MODEL_NAME = "CRISPR-MGR"
 
 # Seed for the outer split and LightGBM. The inner split uses SEED + 1.
 SEED = 12345
@@ -451,6 +453,7 @@ def train_and_evaluate(name: str, data_directory: Path, output_directory: Path) 
     )
     result = {
         "dataset": name,
+        "model_name": MODEL_NAME,
         "algorithm": "LightGBM",
         "rows": int(len(labels)),
         "positives": int(labels.sum()),
@@ -510,6 +513,7 @@ def select_parameters(name: str, data_directory: Path, output_directory: Path) -
         })
     selected = max(candidates, key=lambda row: row["development_auprc"])
     result = {
+        "model_name": MODEL_NAME,
         "dataset": name, "split_seed": SEED, "development_split_seed": SEED + 1,
         "fit_rows": len(fit), "development_rows": len(dev),
         "candidates": candidates, "selected": selected,
@@ -536,7 +540,7 @@ def main() -> None:
     """Parse the command line and process the selected datasets in sequence."""
     repo_root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(
-        description="Run the fixed LightGBM benchmarks on DeepCRISPR, SITE-seq and CIRCLE-seq."
+        description=f"Run the fixed {MODEL_NAME} benchmarks on DeepCRISPR, SITE-seq and CIRCLE-seq."
     )
     parser.add_argument(
         "--dataset",

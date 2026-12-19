@@ -44,7 +44,7 @@ def prepare(entry, args):
         staging = Path(tmp.name)
     try:
         if args.download:
-            req = Request(entry["url"], headers={"User-Agent": "OffTargetRank-GBM/1"})
+            req = Request(entry["url"], headers={"User-Agent": "CRISPR-MGR/1"})
             with urlopen(req, timeout=90) as stream, staging.open("wb") as out:
                 shutil.copyfileobj(stream, out, length=1024 * 1024)
         else:

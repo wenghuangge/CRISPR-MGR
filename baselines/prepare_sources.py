@@ -26,7 +26,7 @@ def prepare(model, check_only=False):
                 f"Missing {item['path']}. Run python baselines/prepare_sources.py {model}"
             )
         url = f"https://raw.githubusercontent.com/{info['repository']}/{info['commit']}/{quote(item['source'])}"
-        request = Request(url, headers={"User-Agent": "OffTargetRank-GBM"})
+        request = Request(url, headers={"User-Agent": "CRISPR-MGR"})
         with urlopen(request, timeout=60) as response:
             content = response.read()
         if hashlib.sha256(content).hexdigest() != item["sha256"]:

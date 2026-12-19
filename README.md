@@ -1,8 +1,10 @@
-# OffTargetRank-GBM
+# CRISPR-MGR
 
-OffTargetRank-GBM is the code and results repository for *Ranking CRISPR-Cas9 Off-Target Sites with Gradient-Boosted Trees: Evaluating Regional and Sequence-Wide Features Across Guides and Assays*. The study asks how much regional and sequence-wide summaries add to position-level features in LightGBM, and how the resulting rankings compare with those of deep sequence models on new guides and across assays.
+This repository contains the code and archived results for *CRISPR-MGR: A Multi-Granularity Representation for CRISPR-Cas9 Off-Target Prediction*.
 
-## Reproduce the manuscript tables
+CRISPR-MGR uses LightGBM to rank candidate sites from position-wise features, regional summaries and sequence-wide statistics. The [data guide](data/README.md) links to the four datasets and the CRISOT scores. Archived result files retain the key `LightGBM` for CRISPR-MGR.
+
+## Reproduce the archived tables
 
 From the repository root, run the following command with Python 3. It reads the archived results and requires only the standard library.
 
@@ -10,9 +12,9 @@ From the repository root, run the following command with Python 3. It reads the 
 python3 results/render.py --tables-only
 ```
 
-Open `outputs/paper/tables.md` for Tables 4–12 and Supplementary Tables S1, S4, S5 and S6. Tables 8 and S4 summarize three training seeds for LightGBM. Table 9 compares four models using their fixed configurations. The [results guide](results/README.md) maps each table to its source files and explains how to regenerate Figures 2 and 3.
+The archive retains the original table and figure numbers. Open `outputs/paper/tables.md` for Tables 4–12 and Supplementary Tables S1, S4, S5 and S6. Tables 8 and S4 summarize three training seeds for CRISPR-MGR. Table 9 compares four models using their fixed configurations. The [results guide](results/README.md) maps each table to its source files and explains how to regenerate Figures 2 and 3.
 
-## Train and evaluate LightGBM
+## Train and evaluate CRISPR-MGR
 
 The commands below prepare the inputs and reproduce the DeepCRISPR random-split benchmark. Python 3.12 is recommended. On macOS, install the OpenMP runtime with `brew install libomp` if it is missing.
 
