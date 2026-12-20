@@ -1,0 +1,5 @@
+dataset,guides,samples,positives
+DeepCRISPR,29,153233,656
+SITE-seq,9,217733,3767
+CIRCLE-seq,10,584949,7371
+GUIDE-seq (test set),57,1163904,1340

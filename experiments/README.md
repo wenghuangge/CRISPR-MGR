@@ -1,5 +1,7 @@
 # CRISPR-MGR ablations and generalization experiments
 
+This guide follows the earlier manuscript. Its `unseen` and `transfer` tasks cover the sequence-only comparisons. The full-model results for [V4.0 Table 2](../results/v4/tables.md) are archived [separately](../results/v4/data/generalization_v4.csv).
+
 These experiments share the [main model's feature construction and parameter settings](../model/run_benchmark.py). Run the commands from the repository root after preparing the inputs and installing the dependencies described in the [main README](../README.md). LightGBM and its numerical libraries default to one CPU thread.
 
 ## Choose a task and feature set

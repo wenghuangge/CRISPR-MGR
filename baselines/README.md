@@ -29,7 +29,7 @@ python baselines/evaluate_mbtf.py
 
 The evaluator verifies the SHA-256 digest of `data/external/MBTF_best_model.pth` and runs inference on the 30,647 DeepCRISPR test records. It defaults to a single CPU thread. Six metrics are written to `outputs/baselines/CRISPR-MBTF/deep/metrics.json` and the row indices, labels and scores to `test_predictions.npz` in the same directory.
 
-For SITE-seq and CIRCLE-seq, the original authors trained separate two-branch models. Their checkpoints were unavailable to this study, so the manuscript quotes the results from Table 3 of the original paper. [CRISPR-MBTF paper](https://doi.org/10.1093/bib/bbag216)
+For SITE-seq and CIRCLE-seq, the original authors trained separate two-branch models. Their checkpoints were unavailable to this study, so the archive retains their published Table 3 values as literature references. [V4.0 Table 1](../results/v4/tables.md) includes CRISPR-MBTF only for DeepCRISPR. [CRISPR-MBTF paper](https://doi.org/10.1093/bib/bbag216)
 
 ## Retrain a baseline on the fixed split
 

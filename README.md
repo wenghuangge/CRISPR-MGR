@@ -2,17 +2,21 @@
 
 This repository contains the code and archived results for *CRISPR-MGR: A Multi-Granularity Representation for CRISPR-Cas9 Off-Target Prediction*.
 
-CRISPR-MGR uses LightGBM to rank candidate sites from position-wise features, regional summaries and sequence-wide statistics. The [data guide](data/README.md) links to the four datasets and the CRISOT scores. Archived result files retain the key `LightGBM` for CRISPR-MGR.
+CRISPR-MGR uses LightGBM to rank candidate sites from position-wise features, regional summaries and sequence-wide statistics. The [data guide](data/README.md) links to the four datasets and the CRISOT scores. Some archived tables use `LightGBM` as the model key for CRISPR-MGR.
 
-## Reproduce the archived tables
+## Manuscript results · V4.0
 
-From the repository root, run the following command with Python 3. It reads the archived results and requires only the standard library.
+[Tables 1, 2, S1 and S2](results/v4/tables.md) · [Figures 2–3 with source data](results/v4/README.md) · [Table 2 CSV](results/v4/data/generalization_v4.csv)
+
+Table 2 covers four models on three unseen-guide evaluations and transfer from SITE-seq to GUIDE-seq. CRISPR-MGR uses the full feature set available for each task. The earlier sequence-only comparisons remain in the [previous results archive](results/README.md).
+
+To check the four manuscript tables and the figure statistics offline, run this command from the repository root with Python 3.
 
 ```bash
-python3 results/render.py --tables-only
+python3 results/v4/render.py --check
 ```
 
-The archive retains the original table and figure numbers. Open `outputs/paper/tables.md` for Tables 4–12 and Supplementary Tables S1, S4, S5 and S6. Tables 8 and S4 summarize three training seeds for CRISPR-MGR. Table 9 compares four models using their fixed configurations. The [results guide](results/README.md) maps each table to its source files and explains how to regenerate Figures 2 and 3.
+Omit `--check` to regenerate the tables from the archived CSV files.
 
 ## Train and evaluate CRISPR-MGR
 
@@ -52,9 +56,10 @@ This command sets aside 20% of the training records for validation (seed 12346).
 | --- | --- |
 | Dataset versions, download options and SHA-256 checksums | [Data guide](data/README.md) |
 | CRISPR-MBTF checkpoint evaluation and same-split baseline training | [Baseline guide](baselines/README.md) |
-| Feature ablations, held-out guides, cross-assay transfer and duplicate-input controls | [Experiment guide](experiments/README.md) |
-| Tables, figures, metric definitions and paired comparisons | [Results guide](results/README.md) |
+| V4.0 tables, figures and aggregate data | [V4.0 results](results/v4/README.md) |
+| Earlier ablations, sequence-only comparisons and input overlap controls | [Experiment guide](experiments/README.md) |
+| Earlier tables, figures and paired comparisons | [Previous results archive](results/README.md) |
 
-For DeepCRISPR, the CRISPR-MBTF metrics were recomputed from the authors' checkpoint on the same test records. The SITE-seq and CIRCLE-seq entries for CRISPR-MBTF are reference values from Table 3 of its original paper. For CIRCLE-seq, Table 6 covers the full test set, and Table S1 reports models evaluated on the subset compatible with 23-position, gap-free inputs. Each archived row identifies its source and test population. [Random-split results](results/data/random_split.csv) · [CRISPR-MBTF paper](https://doi.org/10.1093/bib/bbag216)
+For DeepCRISPR, the CRISPR-MBTF metrics were recomputed from the authors' checkpoint on the same test records. V4.0 Table 1 includes only models evaluated on each complete test set. The shared CSV also retains the published CRISPR-MBTF reference values for SITE-seq and CIRCLE-seq and the CIRCLE-seq subset results. The `population` column distinguishes these rows. [Random-split results](results/data/random_split.csv) · [CRISPR-MBTF paper](https://doi.org/10.1093/bib/bbag216)
 
 The repository tracks source code, the input manifest and the archived results. Downloaded datasets go in `data/raw/`, optional external inputs and checkpoints in `data/external/`, and generated files in `outputs/`. Git ignores these directories.

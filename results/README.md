@@ -1,4 +1,8 @@
-# CRISPR-MGR tables and figures
+# CRISPR-MGR results archive
+
+**For manuscript V4.0, see the [current tables, figures and data](v4/README.md).** The instructions below reproduce the earlier manuscript. In particular, Table 9 uses sequence-only inputs for the generalization tasks. V4.0 Table 2 reports the full CRISPR-MGR configuration for each task.
+
+## Earlier manuscript
 
 The archived CSV and JSON files use `LightGBM` as the model key for CRISPR-MGR. The renderer displays the method name in tables and legends. Table and figure numbers follow the archived study.
 

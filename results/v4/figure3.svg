@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="178mm" height="65.617mm" preserveAspectRatio="xMinYMin meet" viewBox="0 0 504.5669291338583 186" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>Share of absolute TreeSHAP values (%)</title>
+	<desc>Weighted absolute TreeSHAP shares by feature group for the full CRISPR-MGR model on the three random test sets. All panels share the same percentage scale. A dash indicates an unused feature group.</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="504.5669291338583" height="186"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-186)" style="clip-path: url(#clip)">
+		<g>
+			<rect x="0" y="0" width="504.5669291338583" height="186" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="4" y="174" style="font-family: Arial, Liberation Sans, sans-serif; font-weight: bold; font-size: 9.8px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,348) scale(1,-1)">Share of absolute TreeSHAP values (%)</text>
+			<text x="393.8513529619833" y="174" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 7.9px;fill: rgb(23%,32%,40%); stroke:none;" transform="translate(0,348) scale(1,-1)">—  Feature group not included</text>
+			<rect x="4" y="166.35" width="496.5669291338583" height="0.6500000000000057" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(74%,79%,84%); fill-rule: evenodd;"/>
+			<text x="4" y="153" style="font-family: Arial, Liberation Sans, sans-serif; font-weight: bold; font-size: 8.8px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,306) scale(1,-1)">Feature group</text>
+			<text x="4" y="123" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.2px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,246) scale(1,-1)">Position-wise encoding</text>
+			<text x="4" y="104" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.2px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,208) scale(1,-1)">Regional sums</text>
+			<text x="4" y="85" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.2px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,170) scale(1,-1)">Sequence-wide sums</text>
+			<text x="4" y="66" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.2px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,132) scale(1,-1)">Pair composition</text>
+			<text x="4" y="47" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.2px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,94) scale(1,-1)">CRISOT by position</text>
+			<text x="4" y="28" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.2px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,56) scale(1,-1)">Epigenetic tracks</text>
+			<text x="4" y="9" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.2px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,18) scale(1,-1)">Guide identifier</text>
+			<text x="128.99365234375" y="153" style="font-family: Arial, Liberation Sans, sans-serif; font-weight: bold; font-size: 9px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,306) scale(1,-1)">DeepCRISPR</text>
+			<text x="105.9144287109375" y="140" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 7.5px;fill: rgb(23%,32%,40%); stroke:none;" transform="translate(0,280) scale(1,-1)">0</text>
+			<rect x="107.75" y="1" width="0.5" height="135" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,65%,70%); fill-rule: evenodd;"/>
+			<text x="136.49552408854166" y="140" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 7.5px;fill: rgb(23%,32%,40%); stroke:none;" transform="translate(0,280) scale(1,-1)">20</text>
+			<rect x="140.41666666666666" y="1" width="0.5" height="135" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,90%,92%); fill-rule: evenodd;"/>
+			<text x="169.16219075520831" y="140" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 7.5px;fill: rgb(23%,32%,40%); stroke:none;" transform="translate(0,280) scale(1,-1)">40</text>
+			<rect x="173.08333333333331" y="1" width="0.5" height="135" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,90%,92%); fill-rule: evenodd;"/>
+			<text x="201.828857421875" y="140" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 7.5px;fill: rgb(23%,32%,40%); stroke:none;" transform="translate(0,280) scale(1,-1)">60</text>
+			<rect x="205.75" y="1" width="0.5" height="135" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,90%,92%); fill-rule: evenodd;"/>
+			<rect x="108" y="121.30000000000001" width="84.49736718708283" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,34%,58%); fill-rule: evenodd;"/>
+			<text x="213.23505859375" y="123.0" style="font-family: Arial, Liberation Sans, sans-serif; font-weight: bold; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,246) scale(1,-1)">51.7</text>
+			<rect x="108" y="102.3" width="25.96259232492733" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,45%,40%); fill-rule: evenodd;"/>
+			<text x="213.23505859375" y="104.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,208) scale(1,-1)">15.9</text>
+			<rect x="108" y="83.3" width="14.474710468626" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(64%,29%,7%); fill-rule: evenodd;"/>
+			<text x="217.739892578125" y="85.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,170) scale(1,-1)">8.9</text>
+			<text x="220.9" y="66.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(23%,32%,40%); stroke:none;" transform="translate(0,132) scale(1,-1)">—</text>
+			<rect x="108" y="45.30000000000001" width="22.89054423316614" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(45%,54%,61%); fill-rule: evenodd;"/>
+			<text x="213.23505859375" y="47.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,94) scale(1,-1)">14.0</text>
+			<rect x="108" y="26.30000000000001" width="8.36357290748387" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(45%,54%,61%); fill-rule: evenodd;"/>
+			<text x="217.739892578125" y="28.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,56) scale(1,-1)">5.1</text>
+			<rect x="108" y="7.300000000000011" width="7.1445462120471745" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(45%,54%,61%); fill-rule: evenodd;"/>
+			<text x="217.739892578125" y="9.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,18) scale(1,-1)">4.4</text>
+			<text x="272.745361328125" y="153" style="font-family: Arial, Liberation Sans, sans-serif; font-weight: bold; font-size: 9px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,306) scale(1,-1)">SITE-seq</text>
+			<text x="240.9144287109375" y="140" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 7.5px;fill: rgb(23%,32%,40%); stroke:none;" transform="translate(0,280) scale(1,-1)">0</text>
+			<rect x="242.75" y="1" width="0.5" height="135" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,65%,70%); fill-rule: evenodd;"/>
+			<text x="271.4955240885417" y="140" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 7.5px;fill: rgb(23%,32%,40%); stroke:none;" transform="translate(0,280) scale(1,-1)">20</text>
+			<rect x="275.4166666666667" y="1" width="0.5" height="135" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,90%,92%); fill-rule: evenodd;"/>
+			<text x="304.1621907552083" y="140" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 7.5px;fill: rgb(23%,32%,40%); stroke:none;" transform="translate(0,280) scale(1,-1)">40</text>
+			<rect x="308.0833333333333" y="1" width="0.5" height="135" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,90%,92%); fill-rule: evenodd;"/>
+			<text x="336.828857421875" y="140" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 7.5px;fill: rgb(23%,32%,40%); stroke:none;" transform="translate(0,280) scale(1,-1)">60</text>
+			<rect x="340.75" y="1" width="0.5" height="135" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,90%,92%); fill-rule: evenodd;"/>
+			<rect x="243" y="121.30000000000001" width="86.42775939484784" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,34%,58%); fill-rule: evenodd;"/>
+			<text x="348.23505859375" y="123.0" style="font-family: Arial, Liberation Sans, sans-serif; font-weight: bold; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,246) scale(1,-1)">52.9</text>
+			<rect x="243" y="102.3" width="27.790815795786727" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,45%,40%); fill-rule: evenodd;"/>
+			<text x="348.23505859375" y="104.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,208) scale(1,-1)">17.0</text>
+			<rect x="243" y="83.3" width="24.735125129149708" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(64%,29%,7%); fill-rule: evenodd;"/>
+			<text x="348.23505859375" y="85.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,170) scale(1,-1)">15.1</text>
+			<rect x="243" y="64.3" width="14.696024937225275" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(45%,54%,61%); fill-rule: evenodd;"/>
+			<text x="352.739892578125" y="66.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,132) scale(1,-1)">9.0</text>
+			<rect x="243" y="45.30000000000001" width="8.777825734605159" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(45%,54%,61%); fill-rule: evenodd;"/>
+			<text x="352.739892578125" y="47.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,94) scale(1,-1)">5.4</text>
+			<text x="355.9" y="28.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(23%,32%,40%); stroke:none;" transform="translate(0,56) scale(1,-1)">—</text>
+			<rect x="243" y="7.300000000000011" width="0.9057823417185773" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(45%,54%,61%); fill-rule: evenodd;"/>
+			<text x="352.739892578125" y="9.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,18) scale(1,-1)">0.6</text>
+			<text x="400.99755859375" y="153" style="font-family: Arial, Liberation Sans, sans-serif; font-weight: bold; font-size: 9px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,306) scale(1,-1)">CIRCLE-seq</text>
+			<text x="375.9144287109375" y="140" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 7.5px;fill: rgb(23%,32%,40%); stroke:none;" transform="translate(0,280) scale(1,-1)">0</text>
+			<rect x="377.75" y="1" width="0.5" height="135" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,65%,70%); fill-rule: evenodd;"/>
+			<text x="406.4955240885417" y="140" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 7.5px;fill: rgb(23%,32%,40%); stroke:none;" transform="translate(0,280) scale(1,-1)">20</text>
+			<rect x="410.4166666666667" y="1" width="0.5" height="135" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,90%,92%); fill-rule: evenodd;"/>
+			<text x="439.1621907552083" y="140" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 7.5px;fill: rgb(23%,32%,40%); stroke:none;" transform="translate(0,280) scale(1,-1)">40</text>
+			<rect x="443.0833333333333" y="1" width="0.5" height="135" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,90%,92%); fill-rule: evenodd;"/>
+			<text x="471.828857421875" y="140" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 7.5px;fill: rgb(23%,32%,40%); stroke:none;" transform="translate(0,280) scale(1,-1)">60</text>
+			<rect x="475.75" y="1" width="0.5" height="135" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,90%,92%); fill-rule: evenodd;"/>
+			<rect x="378" y="121.30000000000001" width="92.25380310098888" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,34%,58%); fill-rule: evenodd;"/>
+			<text x="483.23505859375" y="123.0" style="font-family: Arial, Liberation Sans, sans-serif; font-weight: bold; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,246) scale(1,-1)">56.5</text>
+			<rect x="378" y="102.3" width="19.180128222346696" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,45%,40%); fill-rule: evenodd;"/>
+			<text x="483.23505859375" y="104.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,208) scale(1,-1)">11.7</text>
+			<rect x="378" y="83.3" width="29.5354782933519" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(64%,29%,7%); fill-rule: evenodd;"/>
+			<text x="483.23505859375" y="85.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,170) scale(1,-1)">18.1</text>
+			<rect x="378" y="64.3" width="7.509926997857633" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(45%,54%,61%); fill-rule: evenodd;"/>
+			<text x="487.739892578125" y="66.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,132) scale(1,-1)">4.6</text>
+			<rect x="378" y="45.30000000000001" width="4.923901611287192" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(45%,54%,61%); fill-rule: evenodd;"/>
+			<text x="487.739892578125" y="47.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,94) scale(1,-1)">3.0</text>
+			<text x="490.9" y="28.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(23%,32%,40%); stroke:none;" transform="translate(0,56) scale(1,-1)">—</text>
+			<rect x="378" y="7.300000000000011" width="9.930095107501074" height="9.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(45%,54%,61%); fill-rule: evenodd;"/>
+			<text x="487.739892578125" y="9.0" style="font-family: Arial, Liberation Sans, sans-serif; font-size: 8.1px;fill: rgb(8%,17%,26%); stroke:none;" transform="translate(0,18) scale(1,-1)">6.1</text>
+		</g>
+	</g>
+</svg>
